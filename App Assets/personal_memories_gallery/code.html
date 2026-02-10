@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Memories Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0a050f", // Deeper dark for neon contrast
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(127, 13, 242, 0.4), 0 0 40px rgba(127, 13, 242, 0.1);
+            border: 1px solid rgba(127, 13, 242, 0.5);
+        }
+        .masonry {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Status Bar Spacer (iOS Style) -->
+<div class="h-12 w-full"></div>
+<!-- Header Section -->
+<header class="px-6 py-4 flex flex-col gap-1 sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-primary font-bold text-xs uppercase tracking-widest mb-1">Timeline</p>
+<h1 class="text-4xl font-extrabold tracking-tight">Your Journey</h1>
+</div>
+<button class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary">
+<span class="material-icons-round">search</span>
+</button>
+</div>
+<!-- Filters/Shortcuts -->
+<div class="flex gap-3 mt-6 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold shadow-lg shadow-primary/30 whitespace-nowrap">All Memories</button>
+<button class="px-5 py-2 rounded-full glass text-sm font-medium whitespace-nowrap">Favorites</button>
+<button class="px-5 py-2 rounded-full glass text-sm font-medium whitespace-nowrap">Travel</button>
+<button class="px-5 py-2 rounded-full glass text-sm font-medium whitespace-nowrap">2025</button>
+</div>
+</header>
+<main class="px-4 pb-32">
+<!-- Masonry Grid -->
+<div class="masonry">
+<!-- Featured Favorited Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden neon-glow group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[260px]" data-alt="Stunning mountain lake sunset reflecting purple sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMYrex7puLVHkvXlf7uaULR1UI8AnTbqDr_toLkw0a7FAFBqzD5lQ030C2ObT1fObbxSipL8eIa9WobPiw75scz8hIKvP9eiS4JLykv7AHqLsdkc6Tupi9CikDT2M0orEONvYS2-7Vrk7btMl7onwlbXFGkXWM7ohINiXiB29oB9qfWZO51jyjyq8EFaC8KM04HGXWrcDnke97WrHtJe6hZRR-t-4CRrPTo0J1_z7cbg-8zgi8bnllyndBvy1FnE0rA_cPLZiLgO4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-4 glass rounded-t-2xl">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-bold text-white text-sm">Alpine Escape</h3>
+<p class="text-white/60 text-xs">August 2025</p>
+</div>
+<span class="material-icons-round text-primary text-xl">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden glass group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[180px]" data-alt="Music concert stage with neon purple lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwQUx0UXGVd2MOqM0Qnx8Rlayl3B4dfpYD2qsim2riSd6qoFLGFjTCXkwpEVXRiZJK584rVj6Q28CtupLX5xQJjbmOCyPGbFKU0tgAVrnO6wFIW9btoKhkdm_u8LmXb8PlWpY9whEiXAKluxTsv2OmZFXVA96GKvR0govCK8MdUgNuV7bP3WBOYgAzbhD0hd5uWqz0OsCgI9wEwz3zChFQ2g1bHI1ohk39634C4DCHHexUKpY5BPsXuDm7dCpc7I2DcoOZNxd4Izk"/>
+<div class="absolute bottom-0 left-0 right-0 p-3 glass">
+<h3 class="font-bold text-white text-xs">Neon Nights Tour</h3>
+<p class="text-white/60 text-[10px]">July 2025</p>
+</div>
+</div>
+</div>
+<!-- Favorited Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden neon-glow group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[320px]" data-alt="Elegant rooftop dinner table setting at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpnMDslSQ-VhtMGbJMPHXzN2dGikoOrnj6ZVpVrTGKnnYdOBt1eN7zENwc_yPLZtWqBOgY21btMx9Z876NPHJqf4MYZ4wG5xhkRQ53xTbdI7pdXUmpJnjqwFt-7AhXBfB936RHvbAsSKaYjBWeKxXTz2CPaHtFq_1oQAK18VNUtv_OsHy0zG1DgeVumiHAzqXyhvzH34FQ7c6KGEOtki0JnEx8feLXipPg7RaG6cxglUQg3qFoMPNa6XESltOzgTO9i7d7-NDMMxA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-3 glass">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-bold text-white text-xs">Anniversary Gala</h3>
+<p class="text-white/60 text-[10px]">June 2025</p>
+</div>
+<span class="material-icons-round text-primary text-base">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Regular Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden glass group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[200px]" data-alt="Snow capped mountain peak under clear sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi6Ebtfu_Uym3lYoi0mnD_Qxcn0GGN9znfnrbTu84UHUFdgHNOh7fb43agiDDqE_MszbpoSkrin092aljDGU13Zpu_dXCwgonjJ-tAHQCnX8msVOD-kHUR3X2t65YgDUHCUT9IePJS0cyLO_UlAJEKh44xqfXgZDLA1Sw4jnZDrgUWfBcOv113FlNrBHPzYpN9FV-UklmZKobO7IW6Nknhrv4nmT2W1aLvUFkMqljzTTAetcx5IRzTDoiWPsPGKpmjm-mBBnZx8js"/>
+<div class="absolute bottom-0 left-0 right-0 p-3 glass">
+<h3 class="font-bold text-white text-xs">Winter Peak Hike</h3>
+<p class="text-white/60 text-[10px]">February 2025</p>
+</div>
+</div>
+</div>
+<!-- Regular Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden glass group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[240px]" data-alt="Golden beach shore with crystal clear water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSBtWwuRcpeHT5bZ4jZ5oNTSAdmI0OFV3hvIKsE4fxd-bh0HDIPhVGW285AqDXGq_RHdjviU4FGKEMgEnnXFkdtpPAXPML85C9uOsgKpqbQlBRvQuOgutQIXj1z4K4YlArn8oYDxwLJDj8IBs-_FODXCKPkKD0bNs2uV-ZqFT1ejnn2PUe4w-p9mV-m-huKg6PvPPFWKf3MP5qAh25tm-ivB8t1KW4P8vUEOixcCK-07OphCwePu_pU-lX3HtYfmuS-wZwyDGohoE"/>
+<div class="absolute bottom-0 left-0 right-0 p-3 glass">
+<h3 class="font-bold text-white text-xs">Summer Bliss</h3>
+<p class="text-white/60 text-[10px]">July 2024</p>
+</div>
+</div>
+</div>
+<!-- Favorited Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden neon-glow group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[210px]" data-alt="Vibrant night city street with neon signs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEoCQGaeOoElqNUJxZBw_6VAEl8P3HY08OUnj2GxJIMQsQ0d4HBlLkSG9XIFo9GNU6FYbNaUBsbvoR-RYlijibmVy1wsFKmg2Op_PkWlLuIiKN2znuEOjGpj_JdA7leMZTgxv2u_vCGaG35TnpuHANBV-Sgtkymp-YdexOKDbcS2wUd-xb7o7LNcUIXRDbZWbEemjIE0j5O3jHMTxED9lOgMCeuTCuBtOpm9RImiB38VQbW54O-8RSWYf9jLW94pZBXxJChEeYgfg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-3 glass">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-bold text-white text-xs">Tokyo Explorer</h3>
+<p class="text-white/60 text-[10px]">May 2025</p>
+</div>
+<span class="material-icons-round text-primary text-base">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Memory -->
+<div class="masonry-item">
+<div class="relative rounded-2xl overflow-hidden glass group">
+<img alt="Memories" class="w-full h-auto object-cover min-h-[160px]" data-alt="People celebrating with confetti and sparklers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4H789ZV29OudAAeXCNghOizKrarYfEbLBMkfCu2erRyqgSEfZt0S4mZAweQCJUfmAHBDHBMrfXKIwgi8qU1Fy1xBQ3rOiOIQwfQkCijra-t5K_dJ_LU2puXuQ5-E4DNOi-Z7NeGbUNYG-0fxcQlwFkBPhGQOube8xu8J183L7QLtV6bkGHiEVGSOxAu3_T6jcTI-ub_p2iOjKN4zkwq8ktDvWw8-5NXGt57xvmX2GvLdXL8ayUqhJwKIdFSLhWMBaJwl0ffH-QT4"/>
+<div class="absolute bottom-0 left-0 right-0 p-3 glass">
+<h3 class="font-bold text-white text-xs">Birthday Spark</h3>
+<p class="text-white/60 text-[10px]">April 2025</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (iOS Style Glassmorphism) -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md h-16 glass rounded-full flex items-center justify-around px-4 z-50">
+<a class="flex flex-col items-center justify-center w-12 h-12" href="#">
+<span class="material-icons-round text-white/50">home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-12 h-12" href="#">
+<span class="material-icons-round text-white/50">calendar_month</span>
+</a>
+<div class="relative -top-8">
+<button class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/40">
+<span class="material-icons-round text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center w-12 h-12" href="#">
+<span class="material-icons-round text-primary">auto_awesome</span>
+<div class="w-1 h-1 bg-primary rounded-full mt-0.5"></div>
+</a>
+<a class="flex flex-col items-center justify-center w-12 h-12" href="#">
+<span class="material-icons-round text-white/50">person</span>
+</a>
+</nav>
+<!-- Bottom Indicator for iPhone Gesture Area -->
+<div class="fixed bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full"></div>
+</body></html>

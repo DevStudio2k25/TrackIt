@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#12091a",
+                        "accent-work": "#00f2ff",
+                        "accent-social": "#ff00e5",
+                        "accent-family": "#00ff88",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, transparent, rgba(127, 13, 242, 0.3) 10%, rgba(127, 13, 242, 0.3) 90%, transparent);
+        }
+        .neon-glow-primary { box-shadow: 0 0 15px rgba(127, 13, 242, 0.4); }
+        .neon-glow-work { box-shadow: 0 0 15px rgba(0, 242, 255, 0.4); }
+        .neon-glow-social { box-shadow: 0 0 15px rgba(255, 0, 229, 0.4); }
+        .neon-glow-family { box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<!-- Mobile Container -->
+<div class="max-w-[430px] mx-auto min-h-screen relative overflow-hidden flex flex-col pb-24">
+<!-- Background Decor -->
+<div class="fixed inset-0 pointer-events-none">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/2 -right-32 w-80 h-80 bg-accent-social/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 left-1/4 w-72 h-72 bg-accent-work/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Header -->
+<header class="sticky top-0 z-50 px-6 pt-12 pb-6 flex items-center justify-between backdrop-blur-md bg-background-dark/50">
+<div>
+<p class="text-primary font-medium text-sm tracking-wide uppercase mb-1">Thursday, Oct 24</p>
+<h1 class="text-3xl font-bold tracking-tight">Upcoming Events</h1>
+</div>
+<button class="w-12 h-12 glass-card rounded-full flex items-center justify-center text-slate-100 hover:bg-white/10 transition-colors">
+<span class="material-icons-round">tune</span>
+</button>
+</header>
+<!-- Category Filters -->
+<div class="px-6 mb-8 overflow-x-auto flex gap-3 no-scrollbar">
+<button class="px-6 py-2.5 bg-primary text-white rounded-full text-sm font-semibold shadow-lg shadow-primary/20 whitespace-nowrap">All Events</button>
+<button class="px-6 py-2.5 glass-card text-slate-300 rounded-full text-sm font-medium whitespace-nowrap">Work</button>
+<button class="px-6 py-2.5 glass-card text-slate-300 rounded-full text-sm font-medium whitespace-nowrap">Social</button>
+<button class="px-6 py-2.5 glass-card text-slate-300 rounded-full text-sm font-medium whitespace-nowrap">Family</button>
+</div>
+<!-- Timeline Section -->
+<div class="flex-1 px-6 relative">
+<!-- Timeline Line -->
+<div class="absolute left-[39px] top-0 bottom-0 w-px timeline-line"></div>
+<div class="space-y-8 relative">
+<!-- Event 1 (Work) -->
+<div class="flex gap-6 items-start group">
+<div class="relative z-10">
+<div class="w-8 h-8 rounded-full bg-background-dark border-2 border-accent-work neon-glow-work flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-accent-work animate-pulse"></div>
+</div>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-500 uppercase tracking-tighter">10 AM</div>
+</div>
+<div class="flex-1 glass-card rounded-xl p-5 relative overflow-hidden">
+<!-- Neon Accent Bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-accent-work"></div>
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-bold text-lg text-slate-100">Product Design Sync</h3>
+<span class="text-xs font-semibold px-2 py-1 rounded bg-accent-work/20 text-accent-work">WORK</span>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-icons-round text-sm mr-2 text-slate-500">schedule</span>
+                                10:00 AM - 11:30 AM
+                            </div>
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-icons-round text-sm mr-2 text-slate-500">location_on</span>
+                                Conference Room B
+                            </div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Female participant avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlXo-O0S-dHzZG80vBFy4gMHYGxB5Oik-Ca53SP5t7qDAthtNn-jmLNrTW-5_CnK1et1C6U2i88inhUc1eE-ljw9fV5mSi-NIMM_Loiu-KTqv7qpvGlgUe-EiV5E4fmF42tRI3HMlxGj9dQFQ-x3WOSSNqbbdnUI0--pXeVoq95Sw5CgSL9VNdRJf5r0cVutPbpDHDr2YjVyVzIiePylfaVZNmKr_U3lfUV6qoNIz1mml8Sl-6fCIvWU26IZun7WC3Ec1w370m4IQ"/>
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Male participant avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_cms24EBnSEmxebB1FbPMVzGGzKp8xqVtxWDvsif_YV2YQSLWc_E0B0I1ub3HGOPz6h7V5mumBj8Ww3c1utovFa-FvllREgRB6HTrkJZBfNBl8PXw5ZnQ_E7fU1IiiA9ryXmquz3aS97pC7lVZylWaitKSGPGyjSKnPSDp50UKicW-kwHlUmvaQVclr8g4TgOsa5JbRwEWmfXnxVQeYj_odQ0qEbDgSbzsHmiXgONjkSbQeo7SSbzKIWP3NIFZI0F1zS1ITejRmc"/>
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Female participant avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgl9yIRqr83MumnUfgVicfgEDd4cSBUTpPr5pNhpFxtv9lQH1_qFeWDxopsaLrZ-xc1uB-TwmOqtVX_VKxzHEHBrjYr7b6e6tsMghveW-Q5S278hUFoFqv80vTUso8KXu-bc_KTUW_P-HBSUC41jK2mYFtR7utEfMSDHbk5jkla70pxSM4a0nxWIel-Q1WgoEA4iSYjZiwUuXUq4ilV6bEo4UWUYnQTCeP4PKyvsa9bDRlqPIQ8RxPCGdkQvphdfNsjGfsKxHGGqU"/>
+<div class="w-8 h-8 rounded-full border-2 border-background-dark bg-slate-800 flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+<button class="text-primary text-sm font-semibold">Details</button>
+</div>
+</div>
+</div>
+<!-- Event 2 (Social) -->
+<div class="flex gap-6 items-start">
+<div class="relative z-10">
+<div class="w-8 h-8 rounded-full bg-background-dark border-2 border-accent-social neon-glow-social flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-accent-social"></div>
+</div>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-500 uppercase tracking-tighter">01 PM</div>
+</div>
+<div class="flex-1 glass-card rounded-xl p-5 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-accent-social"></div>
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-bold text-lg text-slate-100">Coffee with Sarah</h3>
+<span class="text-xs font-semibold px-2 py-1 rounded bg-accent-social/20 text-accent-social">SOCIAL</span>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-icons-round text-sm mr-2 text-slate-500">schedule</span>
+                                01:15 PM - 02:00 PM
+                            </div>
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-icons-round text-sm mr-2 text-slate-500">local_cafe</span>
+                                The Velvet Bean
+                            </div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Sarah avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFfK7L8rsjfVVkS8f-Ub5A6o2180Sp-97-0qunwQsbp3_mGkUDomjrq_Ru8t7Jc24dWJEYgWaQ2Qyt4v3cLWcFuMU7Jm5nPqDckcC3-DxsSBy0I0-8k0xOF9THIyF7ZsaCEHih55PhZMAjMuE8D0FcFsIobRqXmR6kzDAuUvAu-3AL_Pnq-vTQBFgV_7ybRw2-vXImbEGWJfaQKWG0hfKMPO5AZklHINtLrKV90M8hqlktAIlf9HU07-jvcKW0UxLy1PbDW8f7QIg"/>
+</div>
+<button class="text-primary text-sm font-semibold">Join</button>
+</div>
+</div>
+</div>
+<!-- Event 3 (Family) -->
+<div class="flex gap-6 items-start">
+<div class="relative z-10">
+<div class="w-8 h-8 rounded-full bg-background-dark border-2 border-accent-family neon-glow-family flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-accent-family"></div>
+</div>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-500 uppercase tracking-tighter">06 PM</div>
+</div>
+<div class="flex-1 glass-card rounded-xl p-5 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-accent-family"></div>
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-bold text-lg text-slate-100">Family Dinner</h3>
+<span class="text-xs font-semibold px-2 py-1 rounded bg-accent-family/20 text-accent-family">FAMILY</span>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-icons-round text-sm mr-2 text-slate-500">schedule</span>
+                                06:30 PM - 08:00 PM
+                            </div>
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-icons-round text-sm mr-2 text-slate-500">restaurant</span>
+                                Mama's Kitchen
+                            </div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Dad avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtSoa2IlOQ9dJkKSKm8_ZAmLAZZ8DZvGlVTM2Vzh1xgjwQWi13SDyY9Vy28TWt36prc1iAvy6fCOZ3HzfOnjXbJCacpxFJePjP6Z-uSZJhmPDJmCzzh2nC7ssOjGbowQQyFAkdiCjpUXVdige9PfYaxkLeHKRttEHQ0w2im8his9F3wR6fuKzGkNrlQ7Sw1WaOymSBQi32QwI-JXr4T2nkMeHQwyyGsn7-Eb0TthpzXuPgXIUMpRkWbjpGJQZCrRl8_U3Ulm8UB_I"/>
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Mom avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT7Q_O8Di6dTorRrI5y8R0DWvqHKuYouUa3aTV4Gp8AAVQBN8Wsbhu1GFqvwSBiw9okcyW9E0dYh7EHEEb9q2CYZeZIcdUkt06G8bmd8Epo-5qgiZYmqkWDuVp-jlY5NU8STgh5xZP7IUdQLAS7I1E2JybhyV7jdHqbEPBbcwlniHTpJsl1SsOrafRiLr6bk3vEBn_N0iTWDrb62PJU4XAbY7S52Qloj-kCHphFQ3rW9VnJcJCRsQ_OFLimp2F7bjq52iETxxGnCE"/>
+<img class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" data-alt="Brother avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgNyPwog0psG4wd8czu4B_IKN_5LYPsIOqiapgz3qwq6_w-PQ69rnVIfqGqrZkDiXHVA6dFvdZaAAtMMNMTdraqX8D41ysXSn7nYwcYYlqDYIDWb0lwhfGHXngIBOCdyZ-Dz8wQl7PFbQRF1diooT-aawEJWemU88c32Ctnlas1zEWdTMw2np1xQUnUrtwIjOa_FMS8QA3vuwJRZ9s-gQ0JerjxX8MYCplLAEp8HC8lSQ7FTSfeweEcbhRZeUi_47sQJpL4mwtafA"/>
+</div>
+<button class="text-primary text-sm font-semibold">Map</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Floating Bottom Navigation -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-48px)] max-w-[380px] z-50">
+<nav class="glass-card rounded-full px-6 py-4 flex items-center justify-between shadow-2xl">
+<button class="flex flex-col items-center text-primary">
+<span class="material-icons-round">home</span>
+<span class="text-[10px] mt-1 font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-icons-round">calendar_today</span>
+<span class="text-[10px] mt-1 font-bold">Calendar</span>
+</button>
+<button class="relative -top-8 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/40 ring-4 ring-background-dark">
+<span class="material-icons-round text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-icons-round">notifications</span>
+<span class="text-[10px] mt-1 font-bold">Inbox</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-icons-round">person</span>
+<span class="text-[10px] mt-1 font-bold">Profile</span>
+</button>
+</nav>
+</div>
+</div>
+<!-- Background Grid Texture -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] overflow-hidden">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+</body></html>

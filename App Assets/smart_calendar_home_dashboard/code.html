@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Calendar Home Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#130b1c", /* Slightly darker than default config to match request */
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-bg": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "2xl": "4rem", "full": "9999px"},
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(127, 13, 242, 0.4)',
+                        'neon-red': '0 0 15px rgba(239, 68, 68, 0.5)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities for Glassmorphism */
+        .glass-panel {
+            background: rgba(30, 20, 45, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Smooth Gradient Background */
+        .bg-deep-gradient {
+            background: radial-gradient(circle at 50% 0%, #2d1045 0%, #0f0816 60%, #000000 100%);
+        }
+
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Red Pulse Animation */
+        @keyframes ring-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .animate-ring-pulse {
+            animation: ring-pulse 2s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen antialiased selection:bg-primary selection:text-white overflow-hidden relative">
+<!-- Deep Background Layer -->
+<div class="fixed inset-0 bg-deep-gradient z-0"></div>
+<!-- Ambient Glow Particles -->
+<div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] pointer-events-none z-0 mix-blend-screen animate-pulse-slow"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none z-0 mix-blend-screen"></div>
+<!-- Main Content Container (Phone Form Factor) -->
+<main class="relative z-10 flex flex-col h-screen w-full max-w-md mx-auto p-6 pt-12 pb-8 justify-between">
+<!-- Header Section -->
+<header class="flex justify-between items-center mb-6">
+<div class="flex flex-col">
+<span class="text-gray-400 text-sm font-medium tracking-wide uppercase mb-1 opacity-80">Monday, Feb 10</span>
+<h1 class="text-3xl font-bold text-white tracking-tight leading-none">
+                    Hello Anni <span class="inline-block animate-wave">👋</span>
+</h1>
+</div>
+<button class="glass-panel w-12 h-12 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors group">
+<span class="material-icons-round text-white group-hover:text-primary transition-colors">search</span>
+</button>
+</header>
+<!-- Calendar Widget -->
+<div class="glass-panel rounded-lg p-5 mb-6 shadow-glass relative overflow-hidden group">
+<!-- Decorative glowing edge inside card -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[40px] pointer-events-none"></div>
+<div class="flex items-center justify-between mb-6 px-2">
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-bold text-white">February 2026</h2>
+<span class="material-icons-round text-gray-500 text-sm cursor-pointer hover:text-white transition-colors">expand_more</span>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-white">
+<span class="material-icons-round text-xl">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-white">
+<span class="material-icons-round text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Days of week -->
+<div class="grid grid-cols-7 gap-1 mb-2 text-center">
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Mo</div>
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Tu</div>
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">We</div>
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Th</div>
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Fr</div>
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Sa</div>
+<div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Su</div>
+</div>
+<!-- Calendar Grid -->
+<div class="grid grid-cols-7 gap-y-3 gap-x-1 text-center text-sm font-medium relative z-10">
+<!-- Previous month days -->
+<div class="py-2 text-gray-600">26</div>
+<div class="py-2 text-gray-600">27</div>
+<div class="py-2 text-gray-600">28</div>
+<div class="py-2 text-gray-600">29</div>
+<div class="py-2 text-gray-600">30</div>
+<div class="py-2 text-gray-600">31</div>
+<!-- Current month days -->
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    1
+                </div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    2
+                </div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    3
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-gray-600 rounded-full"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    4
+                </div>
+<div class="py-2 text-white relative group cursor-pointer">
+                    5
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-purple-500 rounded-full shadow-[0_0_5px_rgba(168,85,247,0.8)]"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    6
+                </div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    7
+                </div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    8
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-blue-500 rounded-full shadow-[0_0_5px_rgba(59,130,246,0.8)]"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    9
+                </div>
+<!-- Current Date Active -->
+<div class="relative py-2 text-white font-bold cursor-pointer">
+<div class="absolute inset-0 m-auto w-8 h-8 rounded-full border border-red-500 animate-ring-pulse"></div>
+<div class="absolute inset-0 m-auto w-8 h-8 rounded-full bg-gradient-to-br from-red-500/20 to-red-600/10 backdrop-blur-sm border border-red-500/50 flex items-center justify-center shadow-neon-red z-[-1]"></div>
+                    10
+                </div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    11
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-orange-500 rounded-full shadow-[0_0_5px_rgba(249,115,22,0.8)]"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    12
+                </div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    13
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-orange-500 rounded-full shadow-[0_0_5px_rgba(249,115,22,0.8)]"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    14
+                </div>
+<!-- Row 3 -->
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">15</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">16</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    17
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-purple-500 rounded-full shadow-[0_0_5px_rgba(168,85,247,0.8)]"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">18</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">19</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">20</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">21</div>
+<!-- Row 4 -->
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">22</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">23</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">24</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">
+                    25
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-gray-600 rounded-full"></div>
+</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">26</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">27</div>
+<div class="py-2 text-gray-300 relative group cursor-pointer hover:text-white">28</div>
+</div>
+</div>
+<!-- Upcoming Event Card -->
+<div class="flex-grow flex flex-col justify-end pb-24 relative">
+<h3 class="text-white text-lg font-semibold mb-4 px-1 opacity-90">Up Next</h3>
+<div class="glass-panel p-6 rounded-lg relative overflow-hidden animate-float cursor-pointer hover:bg-white/5 transition-colors border-l-4 border-l-primary/50">
+<!-- Inner Glow for futuristic feel -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-purple-500/20 rounded-full blur-[50px] pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex gap-4">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-2xl shadow-neon">
+                            🎂
+                        </div>
+<div>
+<h4 class="text-xl font-bold text-white mb-1">Birthday Dinner</h4>
+<div class="flex items-center text-gray-400 text-sm gap-1 mb-3">
+<span class="material-icons-round text-sm">schedule</span>
+<span>7:00 PM - 10:00 PM</span>
+</div>
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Friend portrait 1" class="inline-block h-6 w-6 rounded-full ring-2 ring-background-dark object-cover" data-alt="Close up portrait of a woman with dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxAOgfJ51jD57XX1LGoVakXqc0jqg99qshBUUBFXpk-5OEZlHgDwPitHxpKIvGqK_keFhKr_z3VtD37iy3_ta2ZrDLLuOk5CLFWariBTJ9qbijeAdbpjg6hCdLmFItWHSCaCOoCArN01C84kLqnVCr1QFd-1ejQ9xr-a-VXWd-dwYx_RA9PWOh2V0EASqe54o0vHJP6z4zbqox4M1dEmt4z8oegsfBehhrdjQ4SfG7zS94brNXsxQyMgDNeRICrX5fQkJRC81WsBg"/>
+<img alt="Friend portrait 2" class="inline-block h-6 w-6 rounded-full ring-2 ring-background-dark object-cover" data-alt="Close up portrait of a man with short hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIy5cCwOR0iHPIiv81Q0881OgtMlr46GiYmdObVpMoRGJbBc3dHIn-jO7dNqTykmOgziuREDxiE_Tfc9khFvkUNFFL9snbCrbqP1rH5P5MQAfDh6OjyytcHyoPPAGYNbZo9GYxEdOM1lTPrVD9f5V-ruFxSQnlNogtpxxqE90pOLFW4riOLDfA9kXR0LvURKohbxPjQAVZeqJd5N4ei-_lsZ_QeiWSP0Bhrd9EqLwx0Iubc12VEekqGsme_ElHToG1cK8CNFcVJ-c"/>
+<img alt="Friend portrait 3" class="inline-block h-6 w-6 rounded-full ring-2 ring-background-dark object-cover" data-alt="Close up portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZjPVep7i-Bf9PFNzZmYQwWNTmA2392j4gQpwDxg-MH6PG--W2OwKAFS7Y3TldA__Cyi_mLOO0NaQuZZyNGu6dJX0mmqzDY1iRP2rwDhUWM2c8uvYy9uv0EGqx9Xuu-inJvUjEskHN3Fz0egLUf1hM6m9OIeSCQy6B77KJvnmQQBkIHpeHlq14tkcBWxmqbYeY1JlsgQ3cDzspoAQh-1MEXxqppymYajbV2JE4HuYfiOBgfg50J-SqcnqueALoDUfprnjzlImP3m0"/>
+<div class="h-6 w-6 rounded-full ring-2 ring-background-dark bg-gray-700 flex items-center justify-center text-[10px] font-bold text-white">+2</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-xs font-bold uppercase tracking-wider text-primary mb-1">Remaining</div>
+<div class="text-2xl font-black text-white leading-none">3 <span class="text-sm font-normal text-gray-400">Days</span></div>
+<!-- Mini Map Visual -->
+<div class="mt-4 w-16 h-12 rounded-lg overflow-hidden relative opacity-70 border border-white/10">
+<img alt="Map view of city streets" class="w-full h-full object-cover" data-alt="Dark stylized map view of city streets" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvXTGRxLpw2YeL5xXEFLXkOZzQVt-41C5tLnjOdZEOeb-PSXZcnEDw3ysKhsMWIscpqnxU0XGWEVrA5_1auhylm2iJRElPapx2Whj-5IiojHeC1AcDz1wvk0noo1vWimIDan4z0plTE1r6Vzq6HQhA_zZiMN3fWwbZyJyiEtTrWRWtNQB4bMW3PeYOphPQHbM3-V5DK1M93qpBJPHS1-7_4lWez_6kxlNUutrV3MNXHWWyT5ckB1pTAcZQgV75DF59PcVi5jEyQfY"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-icons-round text-white text-xs drop-shadow-md">place</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button & Bottom Nav -->
+<div class="fixed bottom-8 left-0 right-0 flex justify-center z-50 px-6 pointer-events-none">
+<!-- Glass Nav Background (Implied) -->
+<div class="absolute bottom-[-10px] left-6 right-6 h-20 bg-black/20 backdrop-blur-xl rounded-full border border-white/5 pointer-events-auto flex justify-between items-center px-8">
+<button class="text-primary p-2">
+<span class="material-icons-round text-2xl">grid_view</span>
+</button>
+<button class="text-gray-500 p-2 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl">calendar_view_day</span>
+</button>
+<!-- Spacer for FAB -->
+<div class="w-24"></div>
+<button class="text-gray-500 p-2 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl">chat_bubble_outline</span>
+</button>
+<button class="text-gray-500 p-2 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl">person_outline</span>
+</button>
+</div>
+<!-- Main FAB -->
+<button class="pointer-events-auto mb-4 bg-gradient-to-r from-primary to-blue-600 text-white rounded-full px-6 py-4 flex items-center gap-2 shadow-neon hover:shadow-[0_0_30px_rgba(127,13,242,0.6)] transform hover:-translate-y-1 transition-all duration-300 border border-white/20">
+<span class="material-icons-round text-xl">add</span>
+<span class="font-bold tracking-wide text-sm">Add Event</span>
+</button>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Event</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(25, 16, 34, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus-within {
+            border-color: #7f0df2;
+            box-shadow: 0 0 15px rgba(127, 13, 242, 0.3);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(127, 13, 242, 0.5);
+        }
+        .neon-glow-pink {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+        }
+        .neon-glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .neon-glow-amber {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen overflow-hidden">
+<!-- Dashboard Background (Blurred Content) -->
+<div class="fixed inset-0 z-0 overflow-hidden filter blur-xl scale-110 opacity-60">
+<div class="p-6 space-y-8">
+<div class="flex justify-between items-center">
+<div class="h-10 w-32 bg-primary/20 rounded-lg"></div>
+<div class="h-10 w-10 bg-primary/20 rounded-full"></div>
+</div>
+<div class="h-48 w-full bg-primary/10 rounded-xl"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-32 bg-primary/5 rounded-xl"></div>
+<div class="h-32 bg-primary/5 rounded-xl"></div>
+</div>
+<div class="h-64 w-full bg-primary/10 rounded-xl"></div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-md">
+<!-- Main Modal Container -->
+<div class="glass-panel w-full max-w-md h-[92vh] sm:h-auto sm:max-h-[90vh] rounded-t-xl sm:rounded-xl relative overflow-hidden flex flex-col">
+<!-- Header -->
+<div class="p-6 flex justify-between items-center">
+<h1 class="text-2xl font-bold tracking-tight text-white">New Event</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10">
+<span class="material-icons text-white">close</span>
+</button>
+</div>
+<!-- Modal Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto px-6 pb-24">
+<!-- Event Title Input -->
+<div class="relative mt-4 mb-8">
+<div class="glass-input rounded-xl px-4 py-5 group focus-within:ring-1 ring-primary/50">
+<label class="absolute left-4 top-5 text-slate-400 transition-all duration-200 pointer-events-none origin-left transform group-focus-within:-translate-y-4 group-focus-within:scale-75 group-focus-within:text-primary" for="event-title">
+                            Event Title
+                        </label>
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 pt-2 text-white text-lg font-medium" id="event-title" placeholder=" " type="text"/>
+</div>
+</div>
+<!-- Date & Time Row -->
+<div class="space-y-4 mb-8">
+<label class="text-sm font-semibold uppercase tracking-wider text-slate-400">Time &amp; Location</label>
+<div class="flex gap-3">
+<div class="flex-1 glass-input rounded-xl p-4 flex items-center gap-3">
+<span class="material-icons text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]">schedule</span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Starts</span>
+<span class="text-white font-medium">10:30 AM</span>
+</div>
+</div>
+<div class="flex-1 glass-input rounded-xl p-4 flex items-center gap-3">
+<span class="material-icons text-pink-400 drop-shadow-[0_0_8px_rgba(244,114,182,0.8)]">event</span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Date</span>
+<span class="text-white font-medium">Aug 24, 2024</span>
+</div>
+</div>
+</div>
+<div class="glass-input rounded-xl p-4 flex items-center gap-3">
+<span class="material-icons text-primary drop-shadow-[0_0_8px_rgba(127,13,242,0.8)]">place</span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Location</span>
+<span class="text-white font-medium">Creative Studio, NY</span>
+</div>
+</div>
+</div>
+<!-- Categories -->
+<div class="space-y-4 mb-8">
+<label class="text-sm font-semibold uppercase tracking-wider text-slate-400">Category</label>
+<div class="flex flex-wrap gap-3">
+<!-- Work Chip -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 neon-glow-cyan text-sm font-medium transition-transform active:scale-95">
+<span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]"></span>
+                            Work
+                        </button>
+<!-- Personal Chip -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/50 bg-primary/10 text-primary-200 text-sm font-medium opacity-60 hover:opacity-100 transition-all active:scale-95">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(127,13,242,1)]"></span>
+                            Personal
+                        </button>
+<!-- Social Chip -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-pink-500/50 bg-pink-500/10 text-pink-300 text-sm font-medium opacity-60 hover:opacity-100 transition-all active:scale-95">
+<span class="w-2 h-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,1)]"></span>
+                            Social
+                        </button>
+<!-- Other Chip -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/50 bg-amber-500/10 text-amber-300 text-sm font-medium opacity-60 hover:opacity-100 transition-all active:scale-95">
+<span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,1)]"></span>
+                            Holiday
+                        </button>
+</div>
+</div>
+<!-- Notes Area -->
+<div class="space-y-4">
+<label class="text-sm font-semibold uppercase tracking-wider text-slate-400">Additional Info</label>
+<div class="glass-input rounded-xl p-4">
+<textarea class="w-full bg-transparent border-none focus:ring-0 p-0 text-white placeholder-slate-600 resize-none" placeholder="Add some notes about the event..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Action -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-dark via-background-dark/90 to-transparent">
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-[#4f46e5] text-white font-bold text-lg shadow-[0_8px_30px_rgb(127,13,242,0.4)] hover:shadow-[0_8px_40px_rgb(127,13,242,0.6)] transition-all active:scale-[0.98] neon-glow-primary flex items-center justify-center gap-2">
+<span class="material-icons">check_circle</span>
+                    Save Event
+                </button>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-4 sm:hidden"></div>
+</div>
+<!-- Background Texture -->
+<div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+</div>
+</div>
+</body></html>

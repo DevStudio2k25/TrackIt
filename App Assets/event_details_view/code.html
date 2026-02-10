@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Details - Birthday Dinner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#7f0df2",
+              "background-light": "#f7f5f8",
+              "background-dark": "#191022",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass {
+            background: rgba(127, 13, 242, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(127, 13, 242, 0.4);
+        }
+        .neon-border {
+            border: 2px solid #7f0df2;
+            box-shadow: 0 0 10px rgba(127, 13, 242, 0.5);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen">
+<!-- Header Section -->
+<div class="relative h-[45vh] w-full overflow-hidden">
+<img alt="Dinner Party" class="absolute inset-0 w-full h-full object-cover" data-alt="Elegant dinner table with candles and flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6WtQxKVYvl6ZWJ5LXuB6qls6XX6b6WOtYptU3S1aB4X93S613Lr8PiuuedwJ3awxUEiqCrWzyBwKR4ezn29qJV0AuNAXSG1uOIMD02Ipn2m0tx07W2K7jYR5bfsRXeeKXTDn8mnSTORI0IKirJUS3PUiwoZ7e8HhE_pY_TntTx4kPnkcyFh5lDcU8qebWybCx01baSUSZU6sylxrMUpPCVE2CmqUtefuh-WxuL0OPt1W-snNY2IOLfdELD6mpOFqaqsQiayMZlas"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+<!-- Navigation Bar -->
+<div class="absolute top-12 left-0 right-0 px-6 flex justify-between items-center z-10">
+<button class="w-12 h-12 flex items-center justify-center rounded-full glass text-white">
+<span class="material-icons-round">arrow_back_ios_new</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full glass text-white">
+<span class="material-icons-round">more_horiz</span>
+</button>
+</div>
+<!-- Title Section -->
+<div class="absolute bottom-8 left-0 right-0 px-6">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold tracking-widest uppercase rounded-full neon-glow">Personal</span>
+<span class="text-white/60 text-xs font-medium">• 12 Guests Attending</span>
+</div>
+<h1 class="text-4xl font-extrabold text-white tracking-tight leading-tight">
+                Birthday Dinner <span class="text-3xl">🎂</span>
+</h1>
+</div>
+</div>
+<!-- Content Container -->
+<div class="px-6 -mt-4 relative z-20 space-y-6 pb-32">
+<!-- Time and Location Glass Cards -->
+<div class="grid grid-cols-1 gap-4">
+<div class="glass p-5 rounded-xl flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-icons-round">calendar_today</span>
+</div>
+<div>
+<p class="text-xs text-white/50 font-medium uppercase tracking-wider">Time &amp; Date</p>
+<p class="text-base font-semibold text-white">Tonight, 8:30 PM - 11:30 PM</p>
+</div>
+</div>
+<div class="glass p-5 rounded-xl space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-icons-round">near_me</span>
+</div>
+<div>
+<p class="text-xs text-white/50 font-medium uppercase tracking-wider">Location</p>
+<p class="text-base font-semibold text-white">The Gilded Fork, 123 Neon Way</p>
+</div>
+</div>
+<!-- Map Snippet -->
+<div class="relative h-40 w-full rounded-lg overflow-hidden border border-white/10">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 grayscale brightness-50" data-alt="Abstract dark stylized city map" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVjquvgHsxvoB5ORoZEoMsqf1AiarMbf8vzy_F6H_SPVFmEU0yD9NbCoWy4tVyyMHkATR3LnykudjeBfMcpgQGcyNhlg8l3iPyU1GIhwPZLSC9W8pfaWtWq9-xNf9i12ZBbTMgOO2VyKKM59AINrD4htOFXd8uUaTGFkQfW7ZrDh49uJuragk20Ig7gfyBDG9fCIpcbMw2TT14rQMVokP-ruVcWVb_aACiBSRizu3VJ7fPtVgHrzkQ5lcQaWiv2W8rp-dMWQEBPkg"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center neon-glow animate-pulse">
+<div class="w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 right-3 glass px-3 py-1.5 rounded-full text-[10px] text-white/80 font-bold uppercase tracking-widest">
+                        Open Maps
+                    </div>
+</div>
+</div>
+</div>
+<!-- Invited Guests -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold text-white">Guest List</h3>
+<span class="text-primary text-sm font-semibold">Invite More</span>
+</div>
+<div class="flex overflow-x-auto space-x-4 pb-2 -mx-2 px-2 no-scrollbar">
+<!-- Host -->
+<div class="flex-shrink-0 flex flex-col items-center space-y-2">
+<div class="relative">
+<img alt="Host" class="w-16 h-16 rounded-full object-cover neon-border" data-alt="Profile photo of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsX63zYxIqIYPCvra4PQecvWfXZM4XGVmAMIsKiLdAbTNuT6Z3sgCgZqMhzEASgd-xnqpmK4ZZY7waUFIoJbRQ8co-kCc2WQDN2cFf43ayVQEnreD6LkUERkXxu-DBRJOJxrqWoQfpLlsnfOckJnDRBniYQinkJ2LP04w-PUlIz5M4kTN9bpTdz9bNacMEFlb4gk1TF1rb0waMHREq3L1gko3TTlyJJsgStjN1zVsEL-HFrf-PNoq98eKwGHg1uwUTg5dx0NrM89I"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center border-2 border-background-dark">
+<span class="material-icons-round text-[12px] text-white">star</span>
+</div>
+</div>
+<span class="text-xs font-medium text-white/80">You</span>
+</div>
+<!-- Guest 1 -->
+<div class="flex-shrink-0 flex flex-col items-center space-y-2 text-center">
+<img alt="Guest" class="w-16 h-16 rounded-full object-cover border-2 border-green-500 shadow-[0_0_10px_rgba(34,197,94,0.3)]" data-alt="Profile photo of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9MQ00P4DqoRbq7BTKXXdjQ_0Yey6YJgFj-SvwJW2GXHSptOj4N3ecdSxTu_FvZp1iqDqnRyiP-xpHYmQ20TGC1wriP8W0a7UN0W3RMBdMQSbFcJ0b1AVT80RQmDtkhraPWzi7QIYGDMZOoBAs_sTYBAGOisNpXrsOLJvTH_S9w99EjZ_jhyNDtTUDvQh9kYobYR8UWlmCD20xkmaB9VsMJS_pofAruzfxAUd2Pm0_3V0uiZ0uuN8JrGP6vCOc92DE8k3PGXbG5f0"/>
+<span class="text-xs font-medium text-white/80">Sarah</span>
+</div>
+<!-- Guest 2 -->
+<div class="flex-shrink-0 flex flex-col items-center space-y-2 text-center">
+<img alt="Guest" class="w-16 h-16 rounded-full object-cover border-2 border-green-500 shadow-[0_0_10px_rgba(34,197,94,0.3)]" data-alt="Profile photo of a bearded man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFaYRghP8VZPGWhCXxBxG_Vl6tLS2Gcac-h48lH5I1AqsekQvltTxFayohg_fUzlzxyqnFUvoDR9EdCD3vW0rZwY-3XxRkONesXijtieb7WPUP7kyoElbDlXlcFwg9iWb7sAo9rleOp3Y4rXEWbz8TKn-1qyMH8NLUAxexkAioFZe-nM19a9G849Mc9hpvPomuMY2XjrKIQNo7mMvGmi7ObQ852bQowxgJGV7modrUkNUBBX-rwCmNjZhh2CeVwLedtPlwsEsggEk"/>
+<span class="text-xs font-medium text-white/80">Marcus</span>
+</div>
+<!-- Guest 3 -->
+<div class="flex-shrink-0 flex flex-col items-center space-y-2 text-center">
+<img alt="Guest" class="w-16 h-16 rounded-full object-cover border-2 border-white/20" data-alt="Profile photo of a stylish woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoLYGqxzoKtiDPc1fayMc-lioHFyahMU7Hmjpi7FGFqnNet8LhvRHw-Zkyt47UYjpP1Qkf19rFjQ7ov3IUoE3mvL06o7U3ZRo8k3JhsqJFu1oxHhESdmiE3v0iTa-v9vhbaQlXdxgxrIq8uLdbLsuY1eH60xCRpXMP7ypXy_ocQuJ9D6udUfYXr5-HMTJJh3cmB7AxuqFrVvboh4j2y6tsb_72uefc5F4dL9HU1Sx_0d0vAaUoNEbaYvJf4B6q_mnSWl6W-gCuHSY"/>
+<span class="text-xs font-medium text-white/80">Elena</span>
+</div>
+<!-- Guest 4 -->
+<div class="flex-shrink-0 flex flex-col items-center space-y-2 text-center">
+<img alt="Guest" class="w-16 h-16 rounded-full object-cover border-2 border-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.3)]" data-alt="Profile photo of a young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCagNVo79Y1K_Abmp4zlQLWT3wi3k5oLac3HqEuyCPe1BemM8ZWNDyqia2i95OQv2wdG_OPh8PUFn7B3iLKgZN11In70zxW8T5RxWuBdaXAyBBqHtv5-TJpy5T0Vqm9v1EWfwZi_tp_ZYjsS1_jhtR3VJDdkEygW414afeKxsM45ni_GoPSoNUJ_Z7p3Hy7LP4GJilmDKlWvHir4k99BoeYSNW-sau0pCT7NKlcz3dvoWuxZloxTjPJ5oPCSiPYv-h59nrsNJo2ctM"/>
+<span class="text-xs font-medium text-white/80">David</span>
+</div>
+<!-- More -->
+<div class="flex-shrink-0 flex flex-col items-center space-y-2">
+<div class="w-16 h-16 rounded-full glass flex items-center justify-center text-white/60">
+<span class="text-sm font-bold">+7</span>
+</div>
+<span class="text-xs font-medium text-white/80">Others</span>
+</div>
+</div>
+</div>
+<!-- Memories Section -->
+<div class="space-y-4">
+<h3 class="text-lg font-bold text-white">Memories</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/30 flex flex-col items-center justify-center bg-primary/5 group">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-2 neon-glow">
+<span class="material-icons-round">add_a_photo</span>
+</div>
+<p class="text-xs font-semibold text-white/60">Add Photos</p>
+</div>
+<div class="aspect-square rounded-xl bg-white/5 flex items-center justify-center overflow-hidden relative">
+<img alt="Event Prep" class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale" data-alt="Blurred shot of champagne glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ygjwI3tiB-QSaoauN3uIOnC26jps_-c17X9CNmsC4_oeTRmZAF7-GQG3yyY9nlMZ249V2WiO02ahch5EDn_MdUZYYhJraqGmuRjvqIFPs0snXG6BCyNAmWNdgqLK9oCn8QRA_LEIIa0MnVZzKT1OW_zmn8iAdJN-ZdMnIHZOWKG0y8bUls_uOy_ncm18z1djUPuyQbI8C7wpeMjZrUh40Y6UjftRtOjJhPU652gUO3gjFkTUFuH71Zsg-X52GNiDWQeBsKz41vw"/>
+<span class="material-icons-round text-white/20 text-4xl">lock</span>
+</div>
+</div>
+<p class="text-center text-xs text-white/40 pt-2 italic">Memories will unlock once the event starts.</p>
+</div>
+</div>
+<!-- RSVP Floating Button -->
+<div class="fixed bottom-10 left-0 right-0 px-6 z-50">
+<div class="glass p-3 rounded-full flex items-center justify-between">
+<div class="flex -space-x-3 ml-2">
+<div class="w-8 h-8 rounded-full border-2 border-background-dark overflow-hidden">
+<img alt="A" data-alt="Avatar tiny" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG4zHktjwERU6y06V4pfPouiq6EQRz_3PV2EcVDdYUbcO1SyQJiCtu7i_QWAjyYpz1SmzDr9HFKZANzmFTfOU_27EGihhQene1hoUDcTHI1EwrzF4B8mpVLgpw4vFUa9b70CUbEWcbSvai0WUEoNQ06jL-L8mFJAT78QuDaCOM5RaCvuOqYqGdXD_5A1ZzgaiodvDm1OIbu0YPNkL2oI2ibYnHIqt2wS6oe6gHDX5GIObCJtvMlssOqRdMTsAslykC_xjc1uYjiCA"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-background-dark overflow-hidden">
+<img alt="B" data-alt="Avatar tiny" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAodgqyqbhdRgbFzz6WqDJXDAXff_nHhDLvRvfRoCQbdKJbOqnCvOiex445ipWDemjpkMbfw0Lq7utt9kOVfR6-RfspRLo6QlBWdC-YgyIUogMAQmFfOHa2l5aerbe0gqbMAtbEqYKQ08Uhb_Ak-l8is9CvubqFQutwZXEbP2wM-eUQn8uapSZ_c5nFve4bsL1mjMYKQTMs5ehQLz-797v9N-86VnhoZla9gVdYWqw9LragJwa7LW-moGdg9gppURgcqsLRPQ2_JIU"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-background-dark glass flex items-center justify-center">
+<span class="text-[8px] font-bold text-white">+10</span>
+</div>
+</div>
+<button class="bg-primary text-white px-8 py-3 rounded-full font-bold text-sm neon-glow">
+                I'm Coming!
+            </button>
+</div>
+</div>
+</body></html>
